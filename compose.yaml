@@ -5,7 +5,8 @@
 # `up -d` for that service, waits for it to come up healthy, and puts the
 # old image back if it doesn't. Checks run daily at CHECK_TIME.
 #
-#   on the LAN: http://192.168.0.10:8084
+#   owner SSH tunnel: ssh -N -L 8084:127.0.0.1:8084 lab
+#   open: http://127.0.0.1:8084
 #   log:        docker logs updater
 #
 # To check weekly instead of daily, set CHECK_DAY below (mon..sun, e.g. sun)
@@ -17,13 +18,15 @@ services:
     image: updater:latest
     container_name: updater
     restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 256m
     # Runs as you, not root. The docker group (gid 988 on this host, owner of
     # /var/run/docker.sock) is the one extra permission it needs.
     user: "1000:1000"
     group_add:
       - "988"
     ports:
-      - "8084:8084"
+      - "127.0.0.1:8084:8084"
     environment:
       - TZ=Asia/Kolkata
       - CHECK_TIME=06:00

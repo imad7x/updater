@@ -35,7 +35,7 @@ AVAILABLE = {"update", "restart"}  # what "update all" picks
 # Recreated last, in this order: DNS (Pi-hole), the reverse proxy this page
 # may be served through (Caddy), Pi-hole's DNS-over-HTTPS upstream, and the
 # tunnel for remote access.
-LAST = ["pihole", "caddy", "cloudflared", "cloudflared_tunnel"]
+LAST = ["pihole", "caddy", "dnscrypt-proxy", "cloudflared_tunnel"]
 
 MAX_LOG_LINES = 1500
 
